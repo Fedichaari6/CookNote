@@ -1,6 +1,7 @@
 export { CategoryCard } from './CategoryCard';
 export { FormField } from './FormField';
 export { IngredientRow } from './IngredientRow';
+export { JournalEntryCard } from './JournalEntryCard';
 export { RatingStars } from './RatingStars';
 export { RecipeCard } from './RecipeCard';
 export { SearchBar } from './SearchBar';
