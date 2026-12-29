@@ -1,7 +1,8 @@
+import { useEffect } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import BootSplash from 'react-native-bootsplash';
 import { useStoresHydrated } from '@/hooks/useStoresHydrated';
 import { ProfileScreen } from '@/screens/ProfileScreen';
-import { SplashScreen } from '@/screens/SplashScreen';
 import { useIsAuthenticated } from '@/store/useAuthStore';
 import { AppTabs } from './AppTabs';
 import { AuthStack } from './AuthStack';
@@ -13,9 +14,15 @@ export function RootNavigator() {
   const hydrated = useStoresHydrated();
   const isAuthenticated = useIsAuthenticated();
 
-  // Tant que la session n'est pas restaurée depuis MMKV, on évite un écran de connexion "fantôme".
+  // Le splash natif reste affiché tant que les stores ne sont pas restaurés depuis MMKV.
+  useEffect(() => {
+    if (hydrated) {
+      void BootSplash.hide({ fade: true });
+    }
+  }, [hydrated]);
+
   if (!hydrated) {
-    return <SplashScreen />;
+    return null; // le splash natif est toujours visible
   }
 
   // On ne navigue jamais "à la main" après la connexion :
