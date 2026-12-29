@@ -16,11 +16,20 @@ type Props = DiscoverStackScreenProps<'Discover'>;
 
 export function DiscoverScreen({ navigation }: Props) {
   // useShallow : plusieurs valeurs lues d'un coup, sans rendu inutile.
-  const { recipeOfDay, searchResults, loadRecipeOfDay, searchRecipes } = useRecipesStore(
+  const {
+    recipeOfDay,
+    searchResults,
+    categoryCounts,
+    loadRecipeOfDay,
+    loadCategoryCounts,
+    searchRecipes,
+  } = useRecipesStore(
     useShallow((state) => ({
       recipeOfDay: state.recipeOfDay,
       searchResults: state.searchResults,
+      categoryCounts: state.categoryCounts,
       loadRecipeOfDay: state.loadRecipeOfDay,
+      loadCategoryCounts: state.loadCategoryCounts,
       searchRecipes: state.searchRecipes,
     })),
   );
@@ -39,6 +48,13 @@ export function DiscoverScreen({ navigation }: Props) {
       void loadRecipeOfDay();
     }
   }, [recipeOfDay.status, loadRecipeOfDay]);
+
+  // Nombre de recettes par catégorie : une seule fois. En cas d'échec, la grille reste utilisable.
+  useEffect(() => {
+    if (categoryCounts.status === 'idle') {
+      void loadCategoryCounts();
+    }
+  }, [categoryCounts.status, loadCategoryCounts]);
 
   // Recherche : relancée quand le texte "debouncé" change.
   useEffect(() => {
@@ -135,6 +151,7 @@ export function DiscoverScreen({ navigation }: Props) {
             <View style={styles.cell}>
               <CategoryCard
                 category={item}
+                count={categoryCounts.data?.[item]}
                 onPress={(category) => navigation.navigate('Category', { category })}
               />
             </View>
