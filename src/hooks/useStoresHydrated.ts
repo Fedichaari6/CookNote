@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
+import { useJournalStore } from '@/store/useJournalStore';
 import { useRecipesStore } from '@/store/useRecipesStore';
 import { useSettingsStore } from '@/store/useSettingsStore';
 import { useShoppingStore } from '@/store/useShoppingStore';
@@ -19,6 +20,7 @@ const STORES: readonly PersistedStore[] = [
   useRecipesStore,
   useFavoritesStore,
   useShoppingStore,
+  useJournalStore,
 ];
 
 const allHydrated = (): boolean => STORES.every((store) => store.persist.hasHydrated());
