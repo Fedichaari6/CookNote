@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useAuthStore } from '@/store/useAuthStore';
+import { useFavoritesStore } from '@/store/useFavoritesStore';
+import { useRecipesStore } from '@/store/useRecipesStore';
+import { useSettingsStore } from '@/store/useSettingsStore';
+import { useShoppingStore } from '@/store/useShoppingStore';
 
 // Ce dont on a besoin de l'API persist de chaque store.
 type PersistedStore = {
@@ -9,9 +13,12 @@ type PersistedStore = {
   };
 };
 
-// Les autres stores seront ajoutés ici au fil des parties.
 const STORES: readonly PersistedStore[] = [
   useAuthStore,
+  useSettingsStore,
+  useRecipesStore,
+  useFavoritesStore,
+  useShoppingStore,
 ];
 
 const allHydrated = (): boolean => STORES.every((store) => store.persist.hasHydrated());
