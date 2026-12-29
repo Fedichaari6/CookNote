@@ -1,8 +1,11 @@
 export { CategoryCard } from './CategoryCard';
 export { FormField } from './FormField';
+export { IngredientRow } from './IngredientRow';
 export { RatingStars } from './RatingStars';
 export { RecipeCard } from './RecipeCard';
 export { SearchBar } from './SearchBar';
 export { SegmentedControl } from './SegmentedControl';
 export type { SegmentOption } from './SegmentedControl';
+export { ShoppingItemRow } from './ShoppingItemRow';
+export { StepRow } from './StepRow';
 export { Stepper } from './Stepper';
