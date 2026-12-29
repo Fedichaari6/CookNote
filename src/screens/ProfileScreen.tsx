@@ -1,8 +1,12 @@
-import { StyleSheet, Switch, View } from 'react-native';
+import { Alert, StyleSheet, Switch, View } from 'react-native';
 import { AppText, Button, IconButton } from '@/components/atoms';
 import { AppLayout } from '@/components/templates';
+import { useDeleteAccount } from '@/hooks/useDeleteAccount';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { useAuthStore, useCurrentUser } from '@/store/useAuthStore';
+import { useFavoritesCount } from '@/store/useFavoritesStore';
+import { useAverageRating, useJournalCount } from '@/store/useJournalStore';
+import { useMyRecipesCount } from '@/store/useRecipesStore';
 import { useSettingsStore } from '@/store/useSettingsStore';
 import { radius, spacing, useTheme } from '@/theme';
 
@@ -12,8 +16,36 @@ export function ProfileScreen({ navigation }: Props) {
   const { colors, isDark, toggleTheme } = useTheme();
   const user = useCurrentUser();
   const logout = useAuthStore((state) => state.logout);
+  const deleteAccount = useDeleteAccount();
   const simulateErrors = useSettingsStore((state) => state.simulateErrors);
   const setSimulateErrors = useSettingsStore((state) => state.setSimulateErrors);
+
+  // Statistiques : valeurs dérivées exposées par les stores.
+  const favoritesCount = useFavoritesCount();
+  const createdCount = useMyRecipesCount();
+  const cookedCount = useJournalCount();
+  const averageRating = useAverageRating();
+
+  const stats = [
+    { label: 'Favoris', value: String(favoritesCount) },
+    { label: 'Recettes créées', value: String(createdCount) },
+    { label: 'Plats réalisés', value: String(cookedCount) },
+    {
+      label: 'Note moyenne',
+      value: averageRating === null ? '—' : `${String(averageRating).replace('.', ',')} / 5`,
+    },
+  ];
+
+  function confirmDeleteAccount() {
+    Alert.alert(
+      'Supprimer mon compte',
+      'Votre compte, vos favoris, vos recettes, votre liste de courses et votre carnet seront supprimés de ce téléphone.',
+      [
+        { text: 'Annuler', style: 'cancel' },
+        { text: 'Supprimer', style: 'destructive', onPress: deleteAccount },
+      ],
+    );
+  }
 
   const boxStyle = [styles.box, { backgroundColor: colors.surface, borderColor: colors.border }];
 
@@ -27,6 +59,19 @@ export function ProfileScreen({ navigation }: Props) {
       <View style={boxStyle}>
         <AppText variant="title">👤 {user?.name ?? ''}</AppText>
         <AppText color="muted">{user?.email ?? ''}</AppText>
+      </View>
+
+      <View style={styles.stats}>
+        {stats.map((stat) => (
+          <View key={stat.label} style={[boxStyle, styles.stat]}>
+            <AppText variant="title" color="primary">
+              {stat.value}
+            </AppText>
+            <AppText variant="caption" color="muted">
+              {stat.label}
+            </AppText>
+          </View>
+        ))}
       </View>
 
       <View style={boxStyle}>
@@ -47,12 +92,15 @@ export function ProfileScreen({ navigation }: Props) {
 
       {/* Déconnexion : le store change, le RootNavigator affiche l'espace public. */}
       <Button label="Se déconnecter" variant="secondary" onPress={logout} />
+      <Button label="Supprimer mon compte" variant="danger" onPress={confirmDeleteAccount} />
     </AppLayout>
   );
 }
 
 const styles = StyleSheet.create({
   box: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, borderWidth: 1 },
+  stats: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  stat: { width: '48%', alignItems: 'center' },
   setting: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1 },
 });
