@@ -41,7 +41,7 @@ Vérifications :
 
 ```bash
 npx tsc --noEmit     # aucune erreur TypeScript (strict + noUncheckedIndexedAccess)
-npm test             # tests unitaires (scaleQuantity, validateurs, QR)
+npm test             # tests unitaires (scaleQuantity, validateurs, QR, statistiques, repository)
 ```
 
 ## Générer l'APK
@@ -56,12 +56,12 @@ L'APK se trouve dans `android/app/build/outputs/apk/release/app-release.apk`.
 ## Fonctionnalités
 
 - **Espace public** : splash natif pendant la réhydratation, inscription (validation champ par champ, email unique, mot de passe hashé), connexion (message générique, afficher/masquer le mot de passe). Une session existante ouvre directement l'espace privé.
-- **Découvrir** : recette du jour (`getRandom`), grille des catégories (FlatList 2 colonnes), recherche avec debounce (400 ms) sur titre et ingrédients, filtres difficulté / durée, états chargement / vide / erreur + Réessayer.
+- **Découvrir** : recette du jour (`getRandom`), grille des catégories (FlatList 2 colonnes) avec le nombre de recettes (chargé en parallèle avec `Promise.all`), recherche avec debounce (400 ms) sur titre et ingrédients, filtres difficulté / durée, états chargement / vide / erreur + Réessayer.
 - **Détail recette** : sélecteur 1 à 8 personnes avec quantités recalculées, favori ❤️, ajout à la liste de courses.
 - **Mes recettes** : segments Favoris / Créées par moi, formulaire de création / modification (listes dynamiques d'ingrédients et d'étapes, photo caméra ou galerie, validation), suppression avec confirmation.
 - **Courses** : SectionList par recette, cocher, supprimer les cochés, tout vider, compteur « x / y articles achetés ». Bonus : fusion des ingrédients identiques.
 - **Carnet** : entrées avec photo, date, note 1 à 5 et commentaire ; recette choisie dans une liste (Modal) ou par **scan QR** `cooknote://recipe/{id}` (identifiant inconnu → message clair) ; refus de permission caméra géré.
-- **Profil** : nom, thème clair / sombre, statistiques (favoris, recettes créées, plats réalisés, note moyenne), « Simuler des erreurs », déconnexion, suppression du compte (bonus).
+- **Profil** : nom, thème clair / sombre, statistiques (favoris, recettes créées, plats réalisés, note moyenne, recettes par catégorie), « Simuler des erreurs », déconnexion, suppression du compte (bonus).
 
 ## Architecture
 
@@ -107,5 +107,5 @@ _À ajouter dans `docs/captures/` : connexion, Découvrir, détail, formulaire, 
 
 | Membre | Réalisations |
 |---|---|
-| Membre A | _à compléter_ |
-| Membre B | _à compléter_ |
+| **Fedi Chaari** | Parties 1, 3 et 5 : configuration du projet et TypeScript strict, thème et design system, catalogue et repository, stores (recettes, favoris, courses, carnet), écrans Découvrir, Catégorie et Détail recette, icône et bootsplash, caméra et scan QR, carnet, profil et statistiques, tests unitaires. |
+| **Ahmed Sellami** | Parties 2 et 4 : authentification (hash du mot de passe, validation, session), navigation (flux public / privé, onglets, stacks), écrans Connexion, Inscription et Profil (première version), formulaire de recette (listes dynamiques, galerie, validation), Mes recettes, liste de courses. |
