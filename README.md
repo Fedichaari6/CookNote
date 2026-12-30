@@ -101,7 +101,17 @@ Un QR `cooknote://recipe/r-999` doit afficher « Recette inconnue ».
 
 ## Captures d'écran
 
-_À ajouter dans `docs/captures/` : connexion, Découvrir, détail, formulaire, courses, carnet, scan QR, profil._
+| Connexion | Inscription | Découvrir | Détail |
+|---|---|---|---|
+| <img src="docs/captures/01-connexion.png" width="180" alt="Connexion"> | <img src="docs/captures/02-inscription.png" width="180" alt="Inscription"> | <img src="docs/captures/03-decouvrir.png" width="180" alt="Découvrir"> | <img src="docs/captures/04-detail.png" width="180" alt="Détail"> |
+
+| Courses | Formulaire | Mes recettes | Scan QR |
+|---|---|---|---|
+| <img src="docs/captures/05-courses.png" width="180" alt="Courses"> | <img src="docs/captures/06-formulaire.png" width="180" alt="Formulaire"> | <img src="docs/captures/07-mes-recettes.png" width="180" alt="Mes recettes"> | <img src="docs/captures/08-scan-qr.png" width="180" alt="Scan QR"> |
+
+| Carnet | Profil | Thème sombre |   |
+|---|---|---|---|
+| <img src="docs/captures/09-carnet.png" width="180" alt="Carnet"> | <img src="docs/captures/10-profil.png" width="180" alt="Profil"> | <img src="docs/captures/11-theme-sombre.png" width="180" alt="Thème sombre"> |   |
 
 ## Répartition des tâches
 
