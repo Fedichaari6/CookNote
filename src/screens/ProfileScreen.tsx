@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Alert, StyleSheet, Switch, View } from 'react-native';
 import { AppText, Button, IconButton } from '@/components/atoms';
 import { AppLayout } from '@/components/templates';
@@ -6,9 +7,11 @@ import type { RootStackScreenProps } from '@/navigation/types';
 import { useAuthStore, useCurrentUser } from '@/store/useAuthStore';
 import { useFavoritesCount } from '@/store/useFavoritesStore';
 import { useAverageRating, useJournalCount } from '@/store/useJournalStore';
-import { useMyRecipesCount } from '@/store/useRecipesStore';
+import { useMyRecipes } from '@/store/useRecipesStore';
 import { useSettingsStore } from '@/store/useSettingsStore';
 import { radius, spacing, useTheme } from '@/theme';
+import { CATEGORY_META } from '@/utils/recipeMeta';
+import { countByCategory, toCategoryStats } from '@/utils/recipeStats';
 
 type Props = RootStackScreenProps<'Profile'>;
 
@@ -22,13 +25,15 @@ export function ProfileScreen({ navigation }: Props) {
 
   // Statistiques : valeurs dérivées exposées par les stores.
   const favoritesCount = useFavoritesCount();
-  const createdCount = useMyRecipesCount();
+  const myRecipes = useMyRecipes();
   const cookedCount = useJournalCount();
   const averageRating = useAverageRating();
+  // Recettes créées, regroupées par catégorie.
+  const categoryStats = useMemo(() => toCategoryStats(countByCategory(myRecipes)), [myRecipes]);
 
   const stats = [
     { label: 'Favoris', value: String(favoritesCount) },
-    { label: 'Recettes créées', value: String(createdCount) },
+    { label: 'Recettes créées', value: String(myRecipes.length) },
     { label: 'Plats réalisés', value: String(cookedCount) },
     {
       label: 'Note moyenne',
@@ -73,6 +78,20 @@ export function ProfileScreen({ navigation }: Props) {
           </View>
         ))}
       </View>
+
+      {categoryStats.length > 0 && (
+        <View style={boxStyle}>
+          <AppText variant="label">Mes recettes par catégorie</AppText>
+          {categoryStats.map(({ category, count }) => (
+            <View key={category} style={styles.setting}>
+              <AppText style={styles.flex}>
+                {CATEGORY_META[category].emoji} {CATEGORY_META[category].label}
+              </AppText>
+              <AppText color="primary">{count}</AppText>
+            </View>
+          ))}
+        </View>
+      )}
 
       <View style={boxStyle}>
         <View style={styles.setting}>

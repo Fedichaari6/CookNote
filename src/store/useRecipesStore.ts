@@ -4,6 +4,7 @@ import type { Category, Recipe, RecipeInput, RecipeUpdate, Status } from '@/type
 import { getErrorMessage } from '@/repositories/errors';
 import { recipeRepository } from '@/repositories/recipeRepository';
 import { createId } from '@/utils/id';
+import type { CategoryCounts } from '@/utils/recipeStats';
 import { useCurrentUserId } from './useAuthStore';
 import { requireUserId } from './session';
 import { zustandStorage } from './storage';
@@ -23,6 +24,8 @@ const failure = <T>(data: T, error: unknown): Query<T> => ({
 type RecipesState = {
   catalog: Query<Recipe[]>;
   recipeOfDay: Query<Recipe | null>;
+  // Nombre de recettes du catalogue dans chaque catégorie (null tant que ce n'est pas chargé).
+  categoryCounts: Query<CategoryCounts | null>;
   categoryRecipes: Query<Recipe[]> & { category: Category | null };
   searchResults: Query<Recipe[]> & { text: string };
   detail: Query<Recipe | null> & { id: string | null };
@@ -33,6 +36,7 @@ type RecipesState = {
 type RecipesActions = {
   loadCatalog: () => Promise<void>;
   loadRecipeOfDay: () => Promise<void>;
+  loadCategoryCounts: () => Promise<void>;
   loadCategory: (category: Category) => Promise<void>;
   searchRecipes: (text: string) => Promise<void>;
   loadRecipe: (id: string) => Promise<void>;
@@ -62,6 +66,7 @@ export const useRecipesStore = create<RecipesState & RecipesActions>()(
       return {
         catalog: idle(EMPTY_RECIPES),
         recipeOfDay: idle(null),
+        categoryCounts: idle(null),
         categoryRecipes: { ...idle(EMPTY_RECIPES), category: null },
         searchResults: { ...idle(EMPTY_RECIPES), text: '' },
         detail: { ...idle(null), id: null },
@@ -85,6 +90,16 @@ export const useRecipesStore = create<RecipesState & RecipesActions>()(
             set({ recipeOfDay: success(recipe) });
           } catch (error) {
             set((state) => ({ recipeOfDay: failure(state.recipeOfDay.data, error) }));
+          }
+        },
+
+        loadCategoryCounts: async () => {
+          set({ categoryCounts: loading(null) });
+          try {
+            const counts = await recipeRepository.getCategoryCounts();
+            set({ categoryCounts: success(counts) });
+          } catch (error) {
+            set({ categoryCounts: failure(null, error) });
           }
         },
 

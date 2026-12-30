@@ -6,11 +6,13 @@ import { AppText } from '@/components/atoms';
 
 type CategoryCardProps = {
   category: Category;
+  // Optionnel : nombre de recettes, affiché une fois chargé.
+  count?: number;
   onPress: (category: Category) => void;
 };
 
 // Case de la grille des catégories (FlatList à 2 colonnes).
-export function CategoryCard({ category, onPress }: CategoryCardProps) {
+export function CategoryCard({ category, count, onPress }: CategoryCardProps) {
   const { colors } = useTheme();
   const meta = CATEGORY_META[category];
   return (
@@ -26,6 +28,11 @@ export function CategoryCard({ category, onPress }: CategoryCardProps) {
       <AppText variant="label" align="center">
         {meta.label}
       </AppText>
+      {count !== undefined && (
+        <AppText variant="caption" color="muted">
+          {count} recettes
+        </AppText>
+      )}
     </Pressable>
   );
 }

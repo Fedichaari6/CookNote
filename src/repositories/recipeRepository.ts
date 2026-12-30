@@ -3,6 +3,8 @@ import type { Category, Recipe } from '@/types';
 import { useSettingsStore } from '@/store/useSettingsStore';
 import { delay } from '@/utils/delay';
 import { parseRecipes } from '@/utils/guards';
+import { CATEGORIES } from '@/utils/recipeMeta';
+import { countByCategory, type CategoryCounts } from '@/utils/recipeStats';
 import { normalizeText } from '@/utils/text';
 import { RecipeNotFoundError, SimulatedError } from './errors';
 
@@ -41,6 +43,15 @@ export const recipeRepository = {
 
   getByCategory(category: Category): Promise<Recipe[]> {
     return simulateRequest(() => catalog.filter((recipe) => recipe.category === category));
+  },
+
+  // Une requête par catégorie, toutes lancées EN PARALLÈLE : on attend la plus lente,
+  // pas la somme des délais. Si une seule échoue, Promise.all échoue.
+  async getCategoryCounts(): Promise<CategoryCounts> {
+    const lists = await Promise.all(
+      CATEGORIES.map((category) => recipeRepository.getByCategory(category)),
+    );
+    return countByCategory(lists.flat());
   },
 
   // Recherche dans le titre et dans les noms d'ingrédients (sans accents ni majuscules).
